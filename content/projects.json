@@ -10,13 +10,13 @@
       "Synthetic data"
     ],
     "summary": "An interactive synthetic case shows how an epilepsy profile can change under a newer classification framework while the original evidence stays traceable.",
-    "role": "Project creator. Designed the research model and directed AI-assisted development of the software and workbench.",
-    "problem": "A single diagnostic label can hide what was known at a given time and how a reviewer reached a newer interpretation.",
-    "implementation": "A six-stage pipeline preserves observations in an append-only ledger and resolves a six-dimensional Current-State Epilepsy Profile (CSEP). The workbench exposes the underlying evidence and flags conditional interpretations for review.",
-    "evidence": "The public workbench loaded. All eight tests for the synthetic Python core passed locally, including deterministic output, ledger integrity and preservation of evidence across framework changes.",
+    "role": "I designed the research model and decided how the workbench would connect each derived interpretation to its source observations. I directed AI-assisted development of the software and interface.",
+    "problem": "When a classification framework changes, a single label can hide what a reviewer originally observed and which rules produced the new interpretation.",
+    "implementation": "I separated recorded observations from the profile the software derives. A six-stage pipeline records observations in an append-only ledger and produces a six-dimensional Current-State Epilepsy Profile (CSEP). The workbench lets a reviewer open the evidence behind an interpretation and flags changes that need confirmation.",
+    "evidence": "The public demo completed all six stages for case SYN-0042. The two framework runs produced different run IDs and identical ledger hashes. Eight tests passed locally against source revision b5c9421, covering repeatability, ledger integrity and preservation of observations across framework changes.",
     "limits": "The example uses a fictional case. Clinical performance, patient safety and utility have not been established.",
-    "next_step": "Match the served build to a successfully deployed commit before advertising a release version.",
-    "verified_on": "2026-11-24",
+    "next_step": "Publish the exact source revision alongside each deployed workbench release so readers can trace a result to the tested code.",
+    "verified_on": "2026-11-29",
     "links": [
       {
         "label": "Open synthetic demo",
@@ -27,8 +27,12 @@
         "url": "https://github.com/mmanthe37/vlep-csep-investor-demo"
       },
       {
+        "label": "Inspect synthetic demo data",
+        "url": "https://mmanthe37.github.io/vlep-csep-investor-demo/demo-bundle.json"
+      },
+      {
         "label": "Inspect core tests",
-        "url": "https://github.com/mmanthe37/vlep-csep-investor-demo/blob/main/tests_mvp/test_research_mvp.py"
+        "url": "https://github.com/mmanthe37/vlep-csep-investor-demo/blob/b5c94212b0e694af983b08139e2b450905c5ab64/tests_mvp/test_research_mvp.py"
       }
     ]
   },

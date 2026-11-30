@@ -17,5 +17,5 @@ const canonical = new URL(path(route), Astro.site);
 <header class="wrap mast"><a class="brand" href={path()} aria-label="M37 Development home"><b>M37<span>.</span></b><span>Development</span></a>
 <nav aria-label="Main navigation">{nav.map(([label,route])=><a href={path(route)} aria-current={section===label?'location':undefined}>{label}</a>)}</nav></header>
 <main class="wrap" id="main"><slot/></main>
-<footer class="wrap"><div><a class="brand" href={path()}><b>M37<span>.</span></b><span>Development</span></a><small>Michael Manthe Jr. · Central Florida</small></div><div class="footlinks">{profile.profiles.map(p=><a href={p.url}>{p.label} ↗</a>)}<a href={path('contact/')}>Contact →</a></div></footer>
+<footer class="wrap"><div><a class="brand" href={path()}><b>M37<span>.</span></b><span>Development</span></a><small>Michael Manthe Jr. · Central Florida</small></div><div class="footlinks">{profile.profiles.map(p=><a href={p.url}>{p.label} <span class="external-arrow" aria-hidden="true">→</span></a>)}<a href={path('contact/')}>Contact →</a></div></footer>
 </body></html>

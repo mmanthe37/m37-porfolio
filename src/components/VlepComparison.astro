@@ -1,0 +1,85 @@
+---
+import { path } from '../lib/site';
+---
+
+<figure class="comparison">
+  <dl class="terms">
+    <div>
+      <dt>ILAE 2017</dt>
+      <dd>Focal impaired awareness seizure</dd>
+    </div>
+    <div>
+      <dt>ILAE 2025 · Proposed</dt>
+      <dd>Focal impaired consciousness seizure</dd>
+    </div>
+  </dl>
+  <p class="review">Both runs retain the same five fictional observations. The proposed change requires reviewer confirmation.</p>
+  <img
+    src={path('images/vlep-framework-detail.webp')}
+    alt="Workbench comparison panel marking the change as conditional."
+    width="860"
+    height="146"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    <a class="textlink" href={path('images/vlep-framework-comparison.webp')}>View full comparison screenshot</a>
+  </figcaption>
+</figure>
+
+<style>
+  .comparison {
+    min-width: 0;
+    border: 1px solid var(--rule);
+    background: var(--pale);
+    padding: clamp(12px, 2vw, 24px);
+  }
+
+  .terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 12px;
+    margin: 0;
+  }
+
+  .terms div {
+    border-top: 2px solid var(--forest);
+    padding: 8px 10px;
+    background: var(--paper);
+  }
+
+  .terms div:last-child {
+    border-color: #9c572c;
+  }
+
+  dt {
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  .review {
+    margin: 12px 0;
+    color: var(--ink);
+    font-size: 0.9rem;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+
+  figcaption {
+    margin-top: 8px;
+  }
+</style>

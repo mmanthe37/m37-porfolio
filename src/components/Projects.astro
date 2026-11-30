@@ -1,5 +1,68 @@
 ---
-import {projects, projectPage} from '../lib/site';
-import Art from './Art.astro';
+import { projects, projectPage } from '../lib/site';
+
+const shortNames: Record<string, string> = { vlep: 'VLEP / CSEP' };
 ---
-<div class="cards">{projects.map((p,i)=><article class:list={['card',{'featured':i===0}]}><Art slug={p.slug}/><div class="cardbody"><p class="meta">{p.status}</p><h3><a href={projectPage(p.slug)}>{i===0?'VLEP / CSEP':p.name}</a></h3><p>{p.summary}</p><div class="cardlinks"><a href={projectPage(p.slug)}>Case study →</a>{p.links.length > 0 && <a href={p.links[0].url}>{i===0?'Synthetic demo':'Source code'} ↗</a>}</div></div></article>)}</div>
+<ul class="project-index" role="list">
+  {projects.map(project => (
+    <li>
+      <article class="project">
+        <div>
+          <p class="meta">{project.status}</p>
+          <h2>{shortNames[project.slug] ?? project.name}</h2>
+          <p class="stack">{project.tags.join(' · ')}</p>
+        </div>
+        <div class="project-details">
+          <p>{project.summary}</p>
+          <div class="project-links">
+            <a class="textlink" href={projectPage(project.slug)} aria-label={`Read case study for ${shortNames[project.slug] ?? project.name}`}>Read case study <span aria-hidden="true">→</span></a>
+            {project.links[0] && (
+              <a class="textlink" href={project.links[0].url}>{project.links[0].label} <span class="external-arrow" aria-hidden="true">→</span></a>
+            )}
+          </div>
+        </div>
+      </article>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .project-index {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(16px, 4vw, 56px);
+    align-items: start;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .stack {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: .86rem;
+  }
+
+  .project-details > p {
+    max-width: 60ch;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 670px) {
+    .project {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+</style>

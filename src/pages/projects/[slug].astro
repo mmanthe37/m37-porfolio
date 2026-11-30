@@ -1,9 +1,115 @@
 ---
 import Site from '../../layouts/Site.astro';
 import Art from '../../components/Art.astro';
-import {path,projects} from '../../lib/site';
-export function getStaticPaths(){ return projects.map(project=>({params:{slug:project.slug},props:{project}})); }
-const {project:p}=Astro.props;
+import VlepComparison from '../../components/VlepComparison.astro';
+import { path, projects } from '../../lib/site';
+
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const isVlep = project.slug === 'vlep';
+const demoLink = isVlep ? project.links[0] : undefined;
+const evidenceLinks = demoLink ? project.links.slice(1) : project.links;
 ---
-<Site title={p.name} description={p.summary} section="Projects" route={'projects/'+p.slug+'/'}>
-<header class="intro"><a class="textlink" href={path('projects/')}>← Projects</a><p class="meta">{p.status}</p><h1>{p.name}</h1><p>{p.summary}</p></header><div class="casegrid"><aside><Art slug={p.slug}/><h2>{p.links.length ? 'Explore the work' : 'Private research project'}</h2><div class="linklist">{p.links.map(l=><a href={l.url}>{l.label} ↗</a>)}</div><p class="muted">{p.tags.join(' · ')}</p></aside><div>{[['The problem',p.problem],['My role',p.role],['Implementation',p.implementation],['Evidence',p.evidence],['Limitations',p.limits],['Next step',p.next_step]].map(([label,body])=><section class="entry"><h2>{label}</h2><p>{body}</p></section>)}<p class="meta">Evidence reviewed {p.verified_on}</p></div></div></Site>
+
+<Site title={project.name} description={project.summary} section="Projects" route={`projects/${project.slug}/`}>
+  <header class="intro">
+    <a class="textlink" href={path('projects/')}>← Projects</a>
+    <p class="meta">{project.status}</p>
+    <h1>{project.name}</h1>
+    <p>{project.summary}</p>
+    {demoLink && <a class="button" href={demoLink.url}>{demoLink.label} <span class="external-arrow" aria-hidden="true">→</span></a>}
+  </header>
+
+  {isVlep && (
+    <section class="case-preview">
+      <h2>One case, two interpretations</h2>
+      <VlepComparison />
+    </section>
+  )}
+
+  <div class="casegrid">
+    <aside>
+      {!isVlep && <Art slug={project.slug} />}
+      <h2>{evidenceLinks.length ? 'Explore the work' : 'Private research project'}</h2>
+      <div class="linklist">
+        {evidenceLinks.map(link => <a href={link.url}>{link.label} <span class="external-arrow" aria-hidden="true">→</span></a>)}
+      </div>
+      <p class="muted">{project.tags.join(' · ')}</p>
+    </aside>
+
+    <div>
+      <section class="entry">
+        <h2>The problem</h2>
+        <p>{project.problem}</p>
+      </section>
+      <section class="entry">
+        <h2>My role</h2>
+        <p>{project.role}</p>
+      </section>
+      <section class="entry">
+        <h2>Implementation</h2>
+        <p>{project.implementation}</p>
+      </section>
+      <section class="entry">
+        <h2>Evidence</h2>
+        <p>{project.evidence}</p>
+        {isVlep && (
+          <figure class="workbench">
+            <img
+              src={path('images/vlep-workbench.webp')}
+              alt="Workbench with the synthetic EEG observation selected in the evidence ledger and the derived profile alongside it."
+              width="1392"
+              height="754"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              Selecting the fictional EEG observation reveals its source and the rule that normalized it.
+              <a class="textlink" href={path('images/vlep-workbench.webp')}>View full workbench screenshot</a>
+            </figcaption>
+          </figure>
+        )}
+      </section>
+      <section class="entry">
+        <h2>Limitations</h2>
+        <p>{project.limits}</p>
+      </section>
+      <section class="entry">
+        <h2>Next step</h2>
+        <p>{project.next_step}</p>
+      </section>
+      <p class="meta">Evidence reviewed <time datetime={project.verified_on}>{project.verified_on}</time></p>
+    </div>
+  </div>
+</Site>
+
+<style>
+  .case-preview {
+    max-width: 57rem;
+    margin-bottom: clamp(28px, 5vw, 60px);
+  }
+
+  .case-preview h2 {
+    margin-bottom: 14px;
+  }
+
+  .workbench img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+
+  .workbench figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .workbench a {
+    display: inline-block;
+  }
+</style>
