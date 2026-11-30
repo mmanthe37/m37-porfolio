@@ -1,7 +1,164 @@
 ---
 import Site from '../layouts/Site.astro';
-import {profile,resume} from '../lib/site';
+import { path, profile, projectPage, resume } from '../lib/site';
+
+const technicalWork = [
+  {
+    title: 'AI applications',
+    detail: 'Designing how an app asks for context, retrieves information and shows its sources.',
+    project: 'GEAR AI CoPilot',
+    slug: 'gear-ai',
+  },
+  {
+    title: 'Web applications and APIs',
+    detail: 'Building interfaces in React and TypeScript and connecting them to Python services.',
+    project: 'Pool Service Dashboard',
+    slug: 'pool-service-dashboard',
+  },
+  {
+    title: 'Data and testing',
+    detail: 'Organizing source data and checking that the same inputs produce repeatable results.',
+    project: 'VLEP research tool',
+    slug: 'vlep',
+  },
+];
 ---
-<Site title="Experience" description="Michael Manthe Jr.’s experience in product development, service operations and customer-facing roles." section="Experience" route="experience/">
-<header class="intro"><h1>Experience</h1><p>Independent product development, business ownership and frontline customer service in Central Florida.</p><a class="button" href={resume} download>Download résumé ↓</a></header>
-<div class="casegrid"><aside><h2>Technical practice</h2>{profile.skills_by_evidence.map(s=><div class="entry"><h3>{s.area}</h3><p>{s.skills.join(' · ')}</p></div>)}</aside><section><h2>Professional experience</h2>{profile.experience.map(e=><article class="entry"><p class="meta">{e.dates}</p><h3>{e.organization}</h3><strong>{e.role}</strong><p>{e.contribution}</p></article>)}<h2>Education</h2>{profile.education.map(e=><p><strong>{e.program}</strong><br/>{e.school} · {e.detail} · {e.status}</p>)}</section></div></Site>
+<Site
+  title="Work experience"
+  description="Michael Manthe Jr.’s work history in AI product development, business ownership, operations and customer service."
+  section="Experience"
+  route="experience/"
+>
+  <header class="intro">
+    <h1>Work experience</h1>
+    <p>I build software and AI prototypes today. Running service businesses taught me how to turn a customer’s problem into a plan a team can deliver.</p>
+    <a class="button" href={resume} download>Download résumé <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <div class="career-layout">
+    <section aria-labelledby="work-history">
+      <h2 id="work-history">Work history</h2>
+      <ol class="work-timeline" role="list">
+        {profile.experience.map(job => (
+          <li>
+            <article>
+              <p class="work-dates">{job.dates}</p>
+              <h3>{job.role}</h3>
+              <p class="work-company">{job.organization}</p>
+              <p class="work-brief">{job.contribution}</p>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <aside class="skills-panel" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills in practice</h2>
+      <ul class="skills-list" role="list">
+        {technicalWork.map(item => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+            <a class="textlink" href={projectPage(item.slug)}>{item.project} <span aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ul>
+      <a class="textlink" href={path('projects/')}>Browse all projects <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</Site>
+
+<style>
+  .career-layout {
+    padding-bottom: clamp(36px, 6vw, 72px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, .48fr);
+    align-items: start;
+    gap: clamp(1.75rem, 5.5vw, 5rem);
+  }
+
+  .work-timeline {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-inline-start: 1px solid var(--rule, #cbd5e1);
+  }
+
+  .work-timeline li {
+    position: relative;
+    padding-inline-start: 1.35rem;
+  }
+
+  .work-timeline li:not(:last-child) {
+    padding-bottom: 1.6rem;
+  }
+
+  .work-timeline li::before {
+    position: absolute;
+    inset-block-start: .38rem;
+    inset-inline-start: -.32rem;
+    width: .58rem;
+    height: .58rem;
+    border-radius: 50%;
+    background: var(--accent, #3730a3);
+    content: '';
+  }
+
+  .work-dates {
+    margin-bottom: .3rem;
+    color: var(--muted, #475569);
+    font-size: .86rem;
+    font-weight: 600;
+  }
+
+  .work-timeline h3 {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+  }
+
+  .work-company {
+    margin-top: .25rem;
+    font-weight: 650;
+  }
+
+  .work-brief {
+    max-width: 59ch;
+    margin-top: .45rem;
+    color: var(--muted, #475569);
+  }
+
+  .skills-panel {
+    padding: clamp(1rem, 3vw, 1.65rem);
+    border: 1px solid var(--rule, #cbd5e1);
+    border-radius: .85rem;
+    background: var(--pale, #eef2ff);
+  }
+
+  .skills-panel h2 {
+    font-size: clamp(1.05rem, 2vw, 1.4rem);
+  }
+
+  .skills-list {
+    display: grid;
+    gap: 1rem;
+    margin: .95rem 0 1rem;
+    padding: 0 0 1rem;
+    border-bottom: 1px solid var(--rule, #cbd5e1);
+    list-style: none;
+  }
+
+  .skills-list h3 {
+    font-size: 1rem;
+  }
+
+  .skills-list p {
+    margin: .25rem 0;
+    color: var(--muted, #475569);
+    font-size: .925rem;
+  }
+
+  @media (max-width: 700px) {
+    .career-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

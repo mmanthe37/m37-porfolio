@@ -1,6 +1,5 @@
 ---
 import Site from '../../layouts/Site.astro';
-import Art from '../../components/Art.astro';
 import VlepComparison from '../../components/VlepComparison.astro';
 import { path, projects } from '../../lib/site';
 
@@ -9,91 +8,173 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const isVlep = project.slug === 'vlep';
-const demoLink = isVlep ? project.links[0] : undefined;
-const evidenceLinks = demoLink ? project.links.slice(1) : project.links;
+const [primaryLink, ...relatedLinks] = project.links;
 ---
-
 <Site title={project.name} description={project.summary} section="Projects" route={`projects/${project.slug}/`}>
-  <header class="intro">
-    <a class="textlink" href={path('projects/')}>← Projects</a>
-    <p class="meta">{project.status}</p>
+  <header class="intro project-intro">
+    <a class="textlink" href={path('projects/')}><span aria-hidden="true">←</span> All projects</a>
+    <p class="project-label">{project.category} · {project.status}</p>
     <h1>{project.name}</h1>
-    <p>{project.summary}</p>
-    {demoLink && <a class="button" href={demoLink.url}>{demoLink.label} <span class="external-arrow" aria-hidden="true">→</span></a>}
+    <p class="project-description">{project.summary}</p>
+    {primaryLink && (
+      <a class="button" href={primaryLink.url}>
+        {primaryLink.label} <span class="external-arrow" aria-hidden="true">→</span>
+      </a>
+    )}
   </header>
 
-  {isVlep && (
-    <section class="case-preview">
-      <h2>One case, two interpretations</h2>
-      <VlepComparison />
+  <div class="project-body">
+    <section class="contribution">
+      <h2>What I did</h2>
+      <p>{project.role}</p>
     </section>
-  )}
 
-  <div class="casegrid">
-    <aside>
-      {!isVlep && <Art slug={project.slug} />}
-      <h2>{evidenceLinks.length ? 'Explore the work' : 'Private research project'}</h2>
-      <div class="linklist">
-        {evidenceLinks.map(link => <a href={link.url}>{link.label} <span class="external-arrow" aria-hidden="true">→</span></a>)}
+    <section class="project-context">
+      <h2>Why I built it</h2>
+      <p>{project.problem}</p>
+    </section>
+
+    <section class="project-context">
+      <h2>What you can explore</h2>
+      <p>{project.limits}</p>
+      <div class="related-links">
+        {relatedLinks.map(link => (
+          <a class="textlink" href={link.url}>
+            {link.label} <span class="external-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+        {!primaryLink && <a class="textlink" href={path('contact/')}>Ask about {project.name} <span aria-hidden="true">→</span></a>}
       </div>
-      <p class="muted">{project.tags.join(' · ')}</p>
-    </aside>
+    </section>
 
-    <div>
-      <section class="entry">
-        <h2>The problem</h2>
-        <p>{project.problem}</p>
-      </section>
-      <section class="entry">
-        <h2>My role</h2>
-        <p>{project.role}</p>
-      </section>
-      <section class="entry">
-        <h2>Implementation</h2>
+    <details class="technical">
+      <summary>Technical details</summary>
+      <div class="technical-content">
         <p>{project.implementation}</p>
-      </section>
-      <section class="entry">
-        <h2>Evidence</h2>
+        <h2>What I checked</h2>
         <p>{project.evidence}</p>
-        {isVlep && (
-          <figure class="workbench">
-            <img
-              src={path('images/vlep-workbench.webp')}
-              alt="Workbench with the synthetic EEG observation selected in the evidence ledger and the derived profile alongside it."
-              width="1392"
-              height="754"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>
-              Selecting the fictional EEG observation reveals its source and the rule that normalized it.
-              <a class="textlink" href={path('images/vlep-workbench.webp')}>View full workbench screenshot</a>
-            </figcaption>
-          </figure>
+        {project.slug === 'vlep' && (
+          <div class="example">
+            <VlepComparison />
+            <figure class="workbench">
+              <img
+                src={path('images/vlep-workbench.webp')}
+                alt="Research software with a sample test result selected and the profile it supports on the right."
+                width="1392"
+                height="754"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                This fictional example shows how a reviewer can open an observation and see how the software used it.
+                <a class="textlink" href={path('images/vlep-workbench.webp')}>View full workbench screenshot</a>
+              </figcaption>
+            </figure>
+          </div>
         )}
-      </section>
-      <section class="entry">
-        <h2>Limitations</h2>
-        <p>{project.limits}</p>
-      </section>
-      <section class="entry">
-        <h2>Next step</h2>
-        <p>{project.next_step}</p>
-      </section>
-      <p class="meta">Evidence reviewed <time datetime={project.verified_on}>{project.verified_on}</time></p>
-    </div>
+        <p class="technical-note"><strong>Tools and methods</strong> {project.tags.join(' · ')}</p>
+        <p class="technical-note"><strong>Next step</strong> {project.next_step}</p>
+        <p class="technical-note">Reviewed <time datetime={project.verified_on}>{project.verified_on}</time></p>
+      </div>
+    </details>
   </div>
 </Site>
 
 <style>
-  .case-preview {
-    max-width: 57rem;
-    margin-bottom: clamp(28px, 5vw, 60px);
+  .project-intro .project-label {
+    margin: 20px 0 8px;
+    color: var(--accent);
+    font-size: .89rem;
+    font-weight: 700;
   }
 
-  .case-preview h2 {
-    margin-bottom: 14px;
+  .project-intro .project-description {
+    max-width: 52ch;
+  }
+
+  .project-intro .button {
+    margin-top: 10px;
+  }
+
+  .project-body {
+    display: grid;
+    gap: clamp(24px, 4vw, 42px);
+    max-width: 760px;
+    padding-bottom: clamp(36px, 6vw, 72px);
+  }
+
+  .project-body h2 {
+    margin-bottom: 9px;
+    font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+  }
+
+  .project-body p {
+    color: var(--muted);
+  }
+
+  .contribution {
+    padding: clamp(18px, 3vw, 28px);
+    border-radius: 14px;
+    background: var(--pale);
+  }
+
+  .project-context {
+    padding-inline: 2px;
+  }
+
+  .related-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin-top: 10px;
+  }
+
+  .related-links a {
+    display: inline-block;
+    padding-block: 7px;
+  }
+
+  .technical {
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+
+  .technical summary {
+    padding: 14px 19px;
+    cursor: pointer;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .technical summary:hover {
+    color: var(--accent);
+  }
+
+  .technical-content {
+    display: grid;
+    gap: 14px;
+    padding: 0 19px 20px;
+  }
+
+  .technical-content h2 {
+    margin: 0;
+    font-size: 1.12rem;
+  }
+
+  .technical-note {
+    font-size: .88rem;
+  }
+
+  .technical-note strong {
+    color: var(--ink);
+  }
+
+  .example {
+    display: grid;
+    min-width: 0;
+    gap: 16px;
+    margin-block: 6px;
   }
 
   .workbench img {
@@ -106,7 +187,7 @@ const evidenceLinks = demoLink ? project.links.slice(1) : project.links;
   .workbench figcaption {
     margin-top: 8px;
     color: var(--muted);
-    font-size: 0.88rem;
+    font-size: .88rem;
   }
 
   .workbench a {

@@ -2,9 +2,9 @@
   "name": "Michael Manthe Jr.",
   "brand": "M37 Development",
   "location": "Central Florida",
-  "headline": "Independent AI-assisted developer and data analytics student",
-  "intro": "I build research and business software. My epilepsy research demo lets a reviewer trace how a result changes when classification rules change. My experience running service businesses shapes another part of my work: tools for following up with customers and keeping operations organized.",
-  "career_focus": "AI software engineering, applied data work and technical product roles",
+  "headline": "AI & software developer",
+  "intro": "I build AI tools and software for everyday work, drawing on my experience running service businesses.",
+  "career_focus": "AI and software development, applied data work, and technical product roles",
   "profiles": [
     {
       "label": "LinkedIn",
@@ -41,7 +41,7 @@
       "organization": "M37 Development",
       "role": "Founder & AI Product Developer",
       "dates": "2024–present",
-      "contribution": "Define product requirements, design architectures and direct AI-assisted implementation, testing and documentation for independent software projects."
+      "contribution": "Design and build independent software projects. I set requirements, plan how features fit together, and direct AI-assisted development, testing, and documentation."
     },
     {
       "organization": "Jonah’s Cleaning Service",
@@ -105,5 +105,14 @@
       "example": "M37 Evidence and service-business operations"
     }
   ],
-  "research_highlight": "Developed a VLEP poster for the Seminole State College Research Symposium about preserving observations while recomputing a versioned epilepsy profile."
+  "research_highlight": "Developed a VLEP poster for the Seminole State College Research Symposium about preserving observations while recomputing a versioned epilepsy profile.",
+  "bio": [
+    "I started in customer-facing work and went on to run two service businesses in Central Florida. Managing estimates, schedules, and customer relationships taught me to ask where work gets held up and what would make it easier.",
+    "At M37 Development, I apply that experience to building software. I’m also completing a bachelor’s degree in Business and Information Management with a specialization in Data Analytics at Seminole State College of Florida."
+  ],
+  "portrait": {
+    "file": "images/michael-manthe-jr.webp",
+    "width": 460,
+    "height": 460
+  }
 }

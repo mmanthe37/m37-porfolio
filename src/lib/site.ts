@@ -8,7 +8,9 @@ export function path(part = '') {
 }
 export const resume = path(profile.resume_file.replace(/^public\//, ''));
 export const nav = [
-  ['Home', ''], ['Projects', 'projects/'], ['Research', 'research/'],
-  ['Experience', 'experience/'], ['Contact', 'contact/'],
+  { label: 'Experience', route: 'experience/', section: 'Experience' },
+  { label: 'Projects', route: 'projects/', section: 'Projects' },
+  { label: 'Education', route: 'research/', section: 'Research' },
+  { label: 'Contact', route: 'contact/', section: 'Contact' },
 ];
 export const projectPage = (slug: string) => path('projects/' + slug + '/');

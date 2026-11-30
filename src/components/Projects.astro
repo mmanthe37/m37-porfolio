@@ -1,25 +1,33 @@
 ---
 import { projects, projectPage } from '../lib/site';
 
-const shortNames: Record<string, string> = { vlep: 'VLEP / CSEP' };
+interface Props {
+  items?: typeof projects;
+  headingLevel?: 2 | 3;
+}
+
+const { items = projects, headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 3 ? 'h3' : 'h2';
 ---
 <ul class="project-index" role="list">
-  {projects.map(project => (
+  {items.map(project => (
     <li>
       <article class="project">
-        <div>
-          <p class="meta">{project.status}</p>
-          <h2>{shortNames[project.slug] ?? project.name}</h2>
-          <p class="stack">{project.tags.join(' · ')}</p>
+        <div class="project-meta">
+          <p class="project-category">{project.category}</p>
+          <p class="project-status">{project.status}</p>
         </div>
-        <div class="project-details">
-          <p>{project.summary}</p>
-          <div class="project-links">
-            <a class="textlink" href={projectPage(project.slug)} aria-label={`Read case study for ${shortNames[project.slug] ?? project.name}`}>Read case study <span aria-hidden="true">→</span></a>
-            {project.links[0] && (
-              <a class="textlink" href={project.links[0].url}>{project.links[0].label} <span class="external-arrow" aria-hidden="true">→</span></a>
-            )}
-          </div>
+        <Heading>{project.name}</Heading>
+        <p class="project-summary">{project.summary}</p>
+        <div class="project-links">
+          <a class="textlink" href={projectPage(project.slug)} aria-label={`View project details for ${project.name}`}>
+            View project details <span aria-hidden="true">→</span>
+          </a>
+          {project.links[0] && (
+            <a class="textlink" href={project.links[0].url} aria-label={`${project.links[0].label} for ${project.name}`}>
+              {project.links[0].label} <span class="external-arrow" aria-hidden="true">→</span>
+            </a>
+          )}
         </div>
       </article>
     </li>
@@ -28,41 +36,68 @@ const shortNames: Record<string, string> = { vlep: 'VLEP / CSEP' };
 
 <style>
   .project-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2.3vw, 26px);
     list-style: none;
     padding: 0;
     margin: 0;
   }
 
   .project {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: clamp(16px, 4vw, 56px);
-    align-items: start;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(20px, 3.1vw, 34px);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    background: var(--surface, #fff);
   }
 
-  .stack {
-    margin-top: 8px;
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    align-items: baseline;
+    margin-bottom: 13px;
+    font-size: .84rem;
+    font-weight: 650;
+  }
+
+  .project-category {
+    color: var(--forest);
+  }
+
+  .project-status {
     color: var(--muted);
-    font-size: .86rem;
   }
 
-  .project-details > p {
-    max-width: 60ch;
+  .project h2,
+  .project h3 {
+    font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+    letter-spacing: -.025em;
+  }
+
+  .project-summary {
+    margin: 11px 0 18px;
+    color: var(--muted);
   }
 
   .project-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 22px;
-    margin-top: 12px;
+    gap: 4px 20px;
+    margin-top: auto;
   }
 
-  @media (max-width: 670px) {
-    .project {
+  .project-links a {
+    display: inline-block;
+    padding-block: 7px;
+  }
+
+  @media (max-width: 620px) {
+    .project-index {
       grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
     }
   }
 </style>

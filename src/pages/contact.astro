@@ -1,5 +1,93 @@
 ---
 import Site from '../layouts/Site.astro';
-import {profile,resume} from '../lib/site';
+import { path, profile, resume } from '../lib/site';
+
+const linkedIn = profile.profiles.find(item => item.label === 'LinkedIn');
+const github = profile.profiles.find(item => item.label === 'GitHub');
 ---
-<Site title="Contact" description="Professional contact and verified profiles for Michael Manthe Jr. of M37 Development." section="Contact" route="contact/"><header class="intro"><h1>Get in touch</h1><p>For conversations about applied AI, software engineering or technical product roles, reach me on LinkedIn.</p></header><div class="contactlist">{profile.profiles.map((p,i)=><a href={p.url}><div><h2>{p.label}</h2><p>{i===0?'Connect with Michael Manthe Jr.':'Browse source code and project repositories.'}</p></div><span>↗</span></a>)}<a href={resume} download><div><h2>Résumé</h2><p>Download my one-page professional résumé as a PDF.</p></div><span>↓</span></a></div></Site>
+<Site
+  title="Contact"
+  description="Connect with Michael Manthe Jr. about AI and software development roles, project partnerships, and research collaborations."
+  section="Contact"
+  route="contact/"
+>
+  <header class="intro">
+    <h1>Get in touch</h1>
+    <p>I’d like to hear from teams hiring for AI and software development roles. I also welcome conversations about project partnerships and research collaborations.</p>
+  </header>
+
+  <div class="contact-layout">
+    {linkedIn && (
+      <section class="contact-primary" aria-labelledby="linkedin-heading">
+        <p class="contact-location">{profile.location}</p>
+        <h2 id="linkedin-heading">Connect on LinkedIn</h2>
+        <p>Tell me about the role or project and what you’d like to discuss.</p>
+        <a class="button" href={linkedIn.url}>Open my LinkedIn profile <span aria-hidden="true">→</span></a>
+      </section>
+    )}
+
+    <section class="contact-resources" aria-labelledby="review-heading">
+      <h2 id="review-heading">Résumé and work samples</h2>
+      <ul role="list">
+        <li><a class="textlink" href={resume} download>Download my résumé (PDF)</a></li>
+        <li><a class="textlink" href={path('projects/')}>Browse my projects</a></li>
+        {github && <li><a class="textlink" href={github.url}>View my GitHub profile</a></li>}
+      </ul>
+    </section>
+  </div>
+</Site>
+
+<style>
+  .contact-layout {
+    padding-bottom: clamp(36px, 6vw, 72px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .contact-primary,
+  .contact-resources {
+    padding: clamp(1.15rem, 3.4vw, 2.35rem);
+    border: 1px solid var(--rule, #cbd5e1);
+    border-radius: .85rem;
+  }
+
+  .contact-primary {
+    background: var(--pale, #eef2ff);
+  }
+
+  .contact-resources {
+    background: var(--surface, #fff);
+  }
+
+  .contact-layout h2 {
+    font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+  }
+
+  .contact-location {
+    margin-bottom: .45rem;
+    color: var(--muted, #475569);
+    font-size: .9rem;
+    font-weight: 650;
+  }
+
+  .contact-primary h2 + p {
+    margin: .5rem 0 1.25rem;
+    color: var(--muted, #475569);
+  }
+
+  .contact-resources ul {
+    display: grid;
+    gap: .85rem;
+    margin: .9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 660px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -2,10 +2,27 @@
 import Site from '../../layouts/Site.astro';
 import Projects from '../../components/Projects.astro';
 ---
-<Site title="Projects" description="Case studies in research software, automotive applications and service operations." section="Projects" route="projects/">
-  <header class="intro">
-    <h1>Projects</h1>
-    <p>Explore my independent software projects. Each case study explains the problem, my contribution, and the work you can inspect.</p>
+<Site
+  title="Software projects"
+  description="Explore Michael Manthe Jr.’s AI applications, business software, and academic research projects."
+  section="Projects"
+  route="projects/"
+>
+  <header class="intro projects-intro">
+    <h1>Software projects</h1>
+    <p>I design and build AI applications, tools for small businesses, and software for research. Explore what each project does, my contribution, and the demos or code available to try.</p>
   </header>
-  <Projects />
+  <div class="project-results">
+    <Projects />
+  </div>
 </Site>
+
+<style>
+  .project-results {
+    padding-bottom: clamp(36px, 6vw, 72px);
+  }
+
+  .projects-intro p {
+    max-width: 60ch;
+  }
+</style>

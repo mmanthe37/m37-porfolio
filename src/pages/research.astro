@@ -1,7 +1,122 @@
 ---
 import Site from '../layouts/Site.astro';
-import {profile,projectPage} from '../lib/site';
+import { profile, projectPage } from '../lib/site';
 ---
-<Site title="Research & academics" description="Independent epilepsy phenotyping research and academic work at Seminole State College of Florida." section="Research" route="research/">
-<header class="intro"><h1>Research &amp; academics</h1><p>Studying how data becomes evidence, and how software can make that evidence easier to review.</p></header>
-<div class="split"><section><p class="meta">Research symposium poster</p><h2>Recomputing an epilepsy profile</h2><p>{profile.research_highlight}</p><p>The synthetic workbench follows one fictional case through a change in classification framework. Its research question is whether the interpretation can change while the original evidence stays intact.</p><a class="textlink" href={projectPage('vlep')}>Read the VLEP case study →</a><div class="entry"><h2>Repeatable evolutionary simulations</h2><p>EvoChronos explores how to compare simulated outcomes when starting conditions change. Recording the inputs for each run makes those comparisons easier to inspect.</p><a class="textlink" href={projectPage('evochronos')}>Read the EvoChronos case study →</a></div></section><section><h2>Education</h2>{profile.education.map(e=><div class="entry"><p class="meta">{e.status}</p><h3>{e.program}</h3><p>{e.school}<br/>{e.detail}</p>{e.program_url && <a class="textlink" href={e.program_url}>College program ↗</a>}</div>)}<h3>Honors</h3><ul>{profile.honors.map(h=><li>{h}</li>)}</ul></section></div></Site>
+<Site
+  title="Education & research"
+  description="Michael Manthe Jr.’s data analytics education, academic honors, and independent research software."
+  section="Research"
+  route="research/"
+>
+  <header class="intro">
+    <h1>Education &amp; research</h1>
+    <p>I study business and data analytics at Seminole State College of Florida. My independent research projects explore how software can make results easier to check and explain.</p>
+  </header>
+
+  <section class="academic-section" aria-labelledby="education-heading">
+    <h2 id="education-heading">Education</h2>
+    <div class="academic-grid">
+      {profile.education.map(education => (
+        <article class="academic-card">
+          <p class="academic-context">{education.status}</p>
+          <h3>{education.program}</h3>
+          <p>{education.school}</p>
+          <p>{education.detail}</p>
+          {education.program_url && (
+            <a class="textlink" href={education.program_url}>View the college program <span aria-hidden="true">→</span></a>
+          )}
+        </article>
+      ))}
+    </div>
+    <div class="honors">
+      <h3>Academic honors</h3>
+      <ul>
+        {profile.honors.map(honor => <li>{honor}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="academic-section" aria-labelledby="research-heading">
+    <h2 id="research-heading">Research and academic work</h2>
+    <div class="academic-grid">
+      <article class="academic-card">
+        <p class="academic-context">Seminole State College Research Symposium</p>
+        <h3>Tracing changes in an epilepsy record</h3>
+        <p>For my symposium poster, I asked how a reader could see the original observations in an epilepsy case and understand how a new set of rules changed the interpretation. I built a software demo that walks through a fictional example.</p>
+        <a class="textlink" href={projectPage('vlep')}>Explore the VLEP project <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="academic-card">
+        <p class="academic-context">Independent software project</p>
+        <h3>Comparing simulations</h3>
+        <p>EvoChronos is an experimental tool for running simulations and comparing their results. It records the starting settings so a reader can see what changed between runs.</p>
+        <a class="textlink" href={projectPage('evochronos')}>Explore the EvoChronos project <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .academic-section + .academic-section {
+    padding-bottom: clamp(36px, 6vw, 72px);
+    margin-top: clamp(2rem, 6vw, 3.5rem);
+  }
+
+  .academic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .academic-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .45rem;
+    padding: clamp(1rem, 3vw, 1.65rem);
+    border: 1px solid var(--rule, #cbd5e1);
+    border-radius: .85rem;
+    background: var(--surface, #fff);
+  }
+
+  .academic-card h3,
+  .honors h3 {
+    font-size: clamp(1.1rem, 2.15vw, 1.4rem);
+  }
+
+  .academic-card p {
+    max-width: 60ch;
+    color: var(--muted, #475569);
+  }
+
+  .academic-card .academic-context {
+    font-size: .86rem;
+    font-weight: 650;
+  }
+
+  .academic-card .textlink {
+    margin-top: auto;
+    padding-top: .35rem;
+  }
+
+  .honors {
+    margin-top: 1rem;
+    padding: clamp(1rem, 3vw, 1.35rem);
+    border-radius: .85rem;
+    background: var(--pale, #eef2ff);
+  }
+
+  .honors ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 2rem;
+    margin: .45rem 0 0;
+    padding-inline-start: 1.2rem;
+  }
+
+  @media (max-width: 630px) {
+    .academic-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

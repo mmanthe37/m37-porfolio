@@ -1,158 +1,254 @@
 ---
 import Site from '../layouts/Site.astro';
-import Art from '../components/Art.astro';
-import VlepComparison from '../components/VlepComparison.astro';
-import { path, projectPage, projects, resume } from '../lib/site';
+import Projects from '../components/Projects.astro';
+import { path, profile, projects, resume } from '../lib/site';
 
-const vlep = projects.find(project => project.slug === 'vlep')!;
-const pool = projects.find(project => project.slug === 'pool-service-dashboard')!;
-const demo = vlep.links.find(link => link.label === 'Open synthetic demo') ?? vlep.links[0];
-const description = 'Michael Manthe Jr. is an independent developer and data analytics student in Central Florida building research software and tools for service businesses.';
+const description = 'Career portfolio of Michael Manthe Jr., an AI and software developer, former service-business owner, and data analytics student in Central Florida.';
+const homeProjects = projects.filter(project => ['gear-ai', 'pool-service-dashboard'].includes(project.slug));
 ---
-<Site title="Developer portfolio" description={description} section="Home" route="">
-  <section class="hero">
-    <div>
-      <h1>Michael<br />Manthe <em>Jr.</em></h1>
-      <p>I build research tools that trace results back to evidence and business software shaped by my experience running service companies.</p>
-      <p class="home-byline">Independent developer and data analytics student in Central Florida.</p>
+<Site title="AI & Software Developer" description={description} section="Home" route="">
+  <section class="profile-hero" aria-labelledby="profile-name">
+    <div class="profile-copy">
+      <p class="profile-role">{profile.headline}</p>
+      <h1 id="profile-name"><span>Michael</span> <span>Manthe Jr.</span></h1>
+      <p class="profile-intro">{profile.intro}</p>
       <div class="buttons">
-        <a class="button" href="#selected-work">Explore work <span aria-hidden="true">↓</span></a>
-        <a class="button ghost" href={resume} download>Download résumé <span aria-hidden="true">↓</span></a>
+        <a class="button" href={resume} download>Download résumé <span aria-hidden="true">↓</span></a>
+        <a class="button ghost" href={path('projects/')}>Explore projects <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <figure class="heroart">
-      <img src={path('images/glass-layers.webp')} alt="" width="1050" height="1050" fetchpriority="high" />
+    <figure class="portrait">
+      <img
+        src={path(profile.portrait.file)}
+        alt={profile.name}
+        width={profile.portrait.width}
+        height={profile.portrait.height}
+        fetchpriority="high"
+      />
+      <figcaption>Based in {profile.location}</figcaption>
     </figure>
   </section>
 
-  <section class="section" aria-labelledby="selected-work">
-    <div class="sectionhead">
-      <h2 id="selected-work" tabindex="-1">Selected work</h2>
-      <span aria-hidden="true"></span>
-      <a href={path('projects/')}>Browse all projects <span aria-hidden="true">→</span></a>
+  <section class="profile-section about" aria-labelledby="about-title">
+    <div>
+      <h2 id="about-title">About me</h2>
+      {profile.bio.map(paragraph => <p>{paragraph}</p>)}
     </div>
-    <div class="selected-projects">
-      <article class="feature">
-        <div class="feature-copy">
-          <p class="meta">VLEP / CSEP · {vlep.status}</p>
-          <h3>One case, two interpretations</h3>
-          <p class="feature-summary">I designed a workbench to show how the interpretation of an epilepsy profile can change across classification frameworks while the original observations stay traceable. The demo follows a fictional case.</p>
-          <div class="feature-links">
-            <a class="textlink" href={projectPage(vlep.slug)}>Read the VLEP case study <span aria-hidden="true">→</span></a>
-            <a class="textlink" href={demo.url}>Open the synthetic demo <span class="external-arrow" aria-hidden="true">→</span></a>
+    <aside class="skills" aria-labelledby="skills-title">
+      <h3 id="skills-title">What I work with</h3>
+      <dl>
+        <div><dt>Software</dt><dd>Python, TypeScript, React, React Native</dd></div>
+        <div><dt>Data</dt><dd>SQL, PostgreSQL, data modeling</dd></div>
+        <div><dt>AI</dt><dd>AI-assisted development, document search, API integration</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section class="profile-section" aria-labelledby="experience-title">
+    <div class="section-heading">
+      <h2 id="experience-title">Work experience</h2>
+      <a class="textlink" href={path('experience/')}>Full work history <span aria-hidden="true">→</span></a>
+    </div>
+    <ol class="experience-preview" role="list">
+      {profile.experience.slice(0, 3).map(item => (
+        <li>
+          <div>
+            <h3>{item.role}</h3>
+            <p class="organization">{item.organization}</p>
           </div>
-        </div>
-        <div class="feature-visual"><VlepComparison /></div>
-      </article>
-
-      <article class="feature pool-feature">
-        <div class="feature-copy">
-          <p class="meta">Business operations · {pool.status}</p>
-          <h3>{pool.name}</h3>
-          <p class="feature-summary">I drew on my experience running service businesses to design a dashboard where operators can see which leads need follow-up and find customer and service records.</p>
-          <a class="textlink" href={projectPage(pool.slug)}>Read the dashboard case study <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="feature-visual"><Art slug={pool.slug} /></div>
-      </article>
-    </div>
+          <p class="job-description">{item.contribution}</p>
+          <p class="dates">{item.dates}</p>
+        </li>
+      ))}
+    </ol>
   </section>
 
-  <section class="home-end" aria-label="Research and experience">
-    <div>
-      <h2>Research &amp; academics</h2>
-      <p>My VLEP symposium poster explores how to preserve observations while classification rules change.</p>
-      <a class="textlink" href={path('research/')}>Explore my research →</a>
+  <section class="profile-section" aria-labelledby="projects-title">
+    <div class="section-heading">
+      <h2 id="projects-title">Software projects</h2>
+      <a class="textlink" href={path('projects/')}>All projects <span aria-hidden="true">→</span></a>
     </div>
-    <div>
-      <h2>Experience</h2>
-      <p>I’ve led service businesses, managed estimates and schedules, and used that experience to design software around the people doing the work.</p>
-      <a class="textlink" href={path('experience/')}>View my experience →</a>
-    </div>
+    <Projects items={homeProjects} headingLevel={3} />
   </section>
+
+  <div class="profile-section last-section">
+    <section aria-labelledby="education-title">
+      <h2 id="education-title">Education &amp; research</h2>
+      <p>I’m studying data analytics at Seminole State College. My academic work includes a research symposium poster about how software can keep evidence traceable when rules change.</p>
+      <a class="textlink" href={path('research/')}>Education and academic work <span aria-hidden="true">→</span></a>
+    </section>
+    <section aria-labelledby="connect-title">
+      <h2 id="connect-title">Get in touch</h2>
+      <p>I’m interested in AI and software development roles, and welcome conversations about product ideas and research collaborations.</p>
+      <a class="textlink" href={path('contact/')}>Contact me <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
 </Site>
 
 <style>
-  .hero .home-byline {
-    margin: -10px 0 20px;
-    font-size: .9rem;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-
-  .sectionhead > a {
-    flex-shrink: 0;
-  }
-
-  .selected-projects {
+  .profile-hero {
     display: grid;
-    gap: 18px;
-  }
-
-  .feature {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr);
     align-items: center;
-    gap: clamp(18px, 3vw, 42px);
-    padding: clamp(18px, 3vw, 36px);
+    gap: clamp(32px, 8vw, 110px);
+    padding: clamp(40px, 8vw, 96px) 0 clamp(42px, 7vw, 84px);
+  }
+
+  .profile-role {
+    margin-bottom: 17px;
+    color: var(--accent);
+    font-size: clamp(.95rem, 1.8vw, 1.14rem);
+    font-weight: 740;
+  }
+
+  .profile-copy h1 {
+    font-size: clamp(3.65rem, 8.65vw, 7.15rem);
+    font-weight: 700;
+    line-height: .91;
+    letter-spacing: -.083em;
+  }
+
+  .profile-copy h1 span { display: block; }
+
+  .profile-intro {
+    max-width: 43ch;
+    margin: 24px 0 22px;
+    color: var(--muted);
+    font-size: clamp(1.08rem, 2.05vw, 1.37rem);
+    line-height: 1.5;
+  }
+
+  .portrait {
+    justify-self: end;
+    width: min(100%, 405px);
+    overflow: hidden;
     border: 1px solid var(--rule);
+    border-radius: 16px;
+    background: var(--surface);
   }
 
-  .feature h3 {
-    font-size: clamp(2.35rem, 4vw, 4rem);
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
 
-  .feature-summary {
-    margin: 14px 0 18px;
-    max-width: 48ch;
+  .portrait figcaption {
+    padding: 10px 15px;
+    color: var(--muted);
+    font-size: .9rem;
+    font-weight: 610;
+  }
+
+  .profile-section {
+    padding-block: clamp(28px, 5vw, 54px);
+    border-top: 1px solid var(--rule);
+  }
+
+  .about, .last-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr);
+    align-items: start;
+    gap: clamp(23px, 6vw, 90px);
+  }
+
+  .about > div p, .last-section p {
+    max-width: 63ch;
+    margin-top: 12px;
     color: var(--muted);
   }
 
-  .feature-links {
+  .skills {
+    padding: clamp(17px, 3vw, 25px);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .skills dl { margin: 11px 0 0; }
+
+  .skills dl div {
+    display: grid;
+    grid-template-columns: 5.2rem 1fr;
+    gap: 9px;
+    padding: 8px 0;
+  }
+
+  .skills dl div + div { border-top: 1px solid var(--rule); }
+  .skills dt { font-weight: 680; }
+  .skills dd { margin: 0; color: var(--muted); }
+
+  .section-heading {
     display: flex;
+    align-items: baseline;
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px 18px;
+    gap: 8px 20px;
+    margin-bottom: 18px;
   }
 
-  .pool-feature {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  .experience-preview {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .pool-feature h3 {
-    font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+  .experience-preview li {
+    display: grid;
+    grid-template-columns: minmax(160px, 1fr) minmax(0, 1.45fr) 10rem;
+    align-items: baseline;
+    gap: 7px clamp(16px, 3.5vw, 44px);
+    padding-block: 16px;
+    border-bottom: 1px solid var(--rule);
   }
 
-  @media (max-width: 860px) {
-    .feature,
-    .pool-feature {
+  .experience-preview li:last-child { border-bottom: 0; }
+  .organization { margin-top: 5px; font-weight: 610; }
+  .job-description, .dates { color: var(--muted); }
+  .dates { font-size: .88rem; text-align: right; white-space: nowrap; }
+  .last-section .textlink { display: inline-block; margin-top: 13px; }
+
+  @media (max-width: 790px) {
+    .profile-hero { gap: 28px; }
+    .profile-copy h1 { font-size: clamp(3.35rem, 9vw, 5.5rem); }
+
+    .experience-preview li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .experience-preview .job-description {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 580px) {
+    .profile-hero {
       grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  @media (max-width: 670px) {
-    .hero {
-      gap: 18px;
+      gap: 22px;
+      padding-block: 31px;
     }
 
-    .hero h1 {
-      font-size: clamp(3.35rem, 14vw, 5rem);
+    .profile-copy h1 { font-size: clamp(3.05rem, 10.8vw, 4.6rem); }
+    .profile-role { margin-bottom: 12px; }
+    .profile-hero .button { padding-inline: 12px; font-size: .88rem; }
+    .profile-intro { margin: 14px 0 16px; }
+
+    .portrait {
+      justify-self: start;
+      width: min(100%, 350px);
     }
 
-    .hero p {
-      max-width: 36ch;
+    .portrait img {
+      aspect-ratio: 1.27;
+      object-fit: cover;
+      object-position: center top;
     }
 
-    .hero .home-byline {
-      margin-top: -6px;
-    }
-
-    .heroart img {
-      aspect-ratio: 2.8;
-      object-position: 50% 55%;
-    }
-
-    .sectionhead {
-      flex-wrap: wrap;
-      row-gap: 4px;
-    }
+    .about, .last-section { grid-template-columns: minmax(0, 1fr); }
+    .experience-preview li { grid-template-columns: 1fr; }
+    .experience-preview .job-description { grid-row: 3; }
+    .experience-preview .dates { grid-row: 2; text-align: left; }
   }
 </style>

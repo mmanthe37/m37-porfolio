@@ -1,70 +1,34 @@
 [
   {
-    "slug": "vlep",
-    "name": "Versioned Longitudinal Epilepsy Phenotype (VLEP)",
-    "status": "Research demo",
-    "tags": [
-      "Research software",
-      "Python",
-      "React",
-      "Synthetic data"
-    ],
-    "summary": "An interactive synthetic case shows how an epilepsy profile can change under a newer classification framework while the original evidence stays traceable.",
-    "role": "I designed the research model and decided how the workbench would connect each derived interpretation to its source observations. I directed AI-assisted development of the software and interface.",
-    "problem": "When a classification framework changes, a single label can hide what a reviewer originally observed and which rules produced the new interpretation.",
-    "implementation": "I separated recorded observations from the profile the software derives. A six-stage pipeline records observations in an append-only ledger and produces a six-dimensional Current-State Epilepsy Profile (CSEP). The workbench lets a reviewer open the evidence behind an interpretation and flags changes that need confirmation.",
-    "evidence": "The public demo completed all six stages for case SYN-0042. The two framework runs produced different run IDs and identical ledger hashes. Eight tests passed locally against source revision b5c9421, covering repeatability, ledger integrity and preservation of observations across framework changes.",
-    "limits": "The example uses a fictional case. Clinical performance, patient safety and utility have not been established.",
-    "next_step": "Publish the exact source revision alongside each deployed workbench release so readers can trace a result to the tested code.",
-    "verified_on": "2026-11-29",
-    "links": [
-      {
-        "label": "Open synthetic demo",
-        "url": "https://mmanthe37.github.io/vlep-csep-investor-demo/"
-      },
-      {
-        "label": "View source",
-        "url": "https://github.com/mmanthe37/vlep-csep-investor-demo"
-      },
-      {
-        "label": "Inspect synthetic demo data",
-        "url": "https://mmanthe37.github.io/vlep-csep-investor-demo/demo-bundle.json"
-      },
-      {
-        "label": "Inspect core tests",
-        "url": "https://github.com/mmanthe37/vlep-csep-investor-demo/blob/b5c94212b0e694af983b08139e2b450905c5ab64/tests_mvp/test_research_mvp.py"
-      }
-    ]
-  },
-  {
     "slug": "gear-ai",
     "name": "GEAR AI CoPilot",
-    "status": "Mobile and web prototype",
+    "category": "AI application",
+    "status": "App prototype",
     "tags": [
-      "Automotive",
       "TypeScript",
       "React Native",
-      "Expo"
+      "Expo",
+      "Supabase"
     ],
-    "summary": "A vehicle-owner application that brings garage records, maintenance and vehicle identification into one interface.",
-    "role": "Designed the vehicle-owner experience and directed development of a cross-platform application and its data services.",
-    "problem": "Vehicle information is scattered across manuals, maintenance records and separate reference sites.",
-    "implementation": "The source includes Expo routes for garage, maintenance, chat and diagnostics, an automotive VIN-decoding module and services for retrieving manual information.",
-    "evidence": "The hosted web entry reached sign-in. The repository contains screens and service code that a reviewer can inspect without an account.",
-    "limits": "The signed-in workflows and a public app-store release have not been verified. Hardware diagnostics, billing and live valuations need feature-level evidence.",
-    "next_step": "Record a short walkthrough with fictional vehicle records or build an anonymous preview of one maintenance task.",
+    "summary": "A prototype app where drivers can keep vehicle records, track maintenance, and ask questions about their car’s manual.",
+    "role": "I designed the experience around the driver’s own vehicle and directed development of the mobile and web app. I also defined how drivers should tell an answer from the manual apart from an answer from another data source.",
+    "problem": "Drivers often have to check a manual, a service receipt, and a separate website to answer one question about their car. I wanted those tasks to start from one vehicle profile.",
+    "implementation": "The Expo app has screens for a garage, maintenance, chat, and diagnostics. Its source includes vehicle identification number (VIN) lookup and services for finding information in manuals.",
+    "evidence": "The hosted version opens to sign-in. The public repository includes app screens and service code.",
+    "limits": "The public preview goes as far as sign-in. The app is at the prototype stage.",
+    "next_step": "Record a short maintenance walkthrough using fictional vehicle details.",
     "verified_on": "2026-11-24",
     "links": [
       {
-        "label": "Inspect application source",
+        "label": "View app source",
         "url": "https://github.com/mmanthe37/gear_ai_v2"
       },
       {
-        "label": "Browse screens",
+        "label": "Browse app screens",
         "url": "https://github.com/mmanthe37/gear_ai_v2/tree/main/app"
       },
       {
-        "label": "Open hosted sign-in",
+        "label": "Open sign-in page",
         "url": "https://gear-ai-v2.vercel.app/"
       }
     ]
@@ -72,49 +36,89 @@
   {
     "slug": "pool-service-dashboard",
     "name": "Pool Service Dashboard",
-    "status": "Source prototype",
+    "category": "Business software",
+    "status": "Prototype",
     "tags": [
-      "Business operations",
       "React",
       "TypeScript",
+      "Python",
       "FastAPI"
     ],
-    "summary": "A service-business dashboard organizes leads, customers and service records, drawing on the kinds of workflows I managed as a business owner.",
-    "role": "Independent developer. Connected day-to-day service workflows with a React interface and a Python API.",
-    "problem": "A service operator needs to see which leads need follow-up and where customer and service information belongs.",
-    "implementation": "The repository includes lead, customer and dashboard screens alongside FastAPI routes and data models for customers, leads and service records.",
-    "evidence": "Frontend pages and backend route registration were inspected. The two source links open directly to those components.",
-    "limits": "A public deployment, customer adoption and end-to-end operation have not been verified.",
-    "next_step": "Demonstrate a fictional lead moving through the workflow and record the result.",
+    "summary": "A dashboard that helps a pool service business keep track of inquiries, customers, and service visits.",
+    "role": "I used my experience running service businesses to design and build a dashboard around the work an operator does every day.",
+    "problem": "A new customer inquiry can get buried in messages while service details live somewhere else. The dashboard gives an operator one place to see who needs a follow-up and where to find their records.",
+    "implementation": "The React interface includes screens for inquiries, customers, and the dashboard. The Python API defines routes and records for leads, customers, and service visits.",
+    "evidence": "The public source includes the interface and API. The customer detail screen uses sample service records.",
+    "limits": "The prototype is available as source code. The service history shown in the interface uses sample data.",
+    "next_step": "Demonstrate a fictional customer inquiry moving through to a saved service visit.",
     "verified_on": "2026-11-24",
     "links": [
       {
-        "label": "Inspect frontend pages",
+        "label": "View dashboard source",
         "url": "https://github.com/mmanthe37/pool-service-dashboard/tree/main/src/pages"
       },
       {
-        "label": "Inspect API entry point",
+        "label": "View API source",
         "url": "https://github.com/mmanthe37/pool-service-dashboard/blob/main/api/app/main.py"
+      }
+    ]
+  },
+  {
+    "slug": "vlep",
+    "name": "VLEP",
+    "category": "Academic research",
+    "status": "Interactive demo",
+    "tags": [
+      "Python",
+      "React",
+      "Data traceability",
+      "Automated testing"
+    ],
+    "summary": "A demo that compares two ways of describing the same fictional epilepsy case and shows the observations behind each result.",
+    "role": "I designed the research model and directed AI-assisted development. I made it possible to open the original observations behind a result and see when a change needs human review.",
+    "problem": "Rules for describing a medical condition can change over time. This project asks how a reviewer can see which details were originally recorded and which conclusions came from applying a particular rule.",
+    "implementation": "VLEP stands for Versioned Longitudinal Epilepsy Phenotype. The software stores observations in an append-only record, then uses a six-stage process to generate the profile. A rule change can trigger a new interpretation while leaving the original observations intact.",
+    "evidence": "The public demo ran all six stages for fictional case SYN-0042. The two runs kept the same five observations. Eight automated tests passed for revision b5c9421, including tests for repeatability and preservation of the evidence.",
+    "limits": "The demo uses a fictional case and was built for software research. Clinical use would require separate validation.",
+    "next_step": "Publish the exact source revision alongside each deployed release so readers can trace results to the tested code.",
+    "verified_on": "2026-11-29",
+    "links": [
+      {
+        "label": "Try the demo",
+        "url": "https://mmanthe37.github.io/vlep-csep-investor-demo/"
+      },
+      {
+        "label": "View project source",
+        "url": "https://github.com/mmanthe37/vlep-csep-investor-demo"
+      },
+      {
+        "label": "View sample data",
+        "url": "https://mmanthe37.github.io/vlep-csep-investor-demo/demo-bundle.json"
+      },
+      {
+        "label": "View automated tests",
+        "url": "https://github.com/mmanthe37/vlep-csep-investor-demo/blob/b5c94212b0e694af983b08139e2b450905c5ab64/tests_mvp/test_research_mvp.py"
       }
     ]
   },
   {
     "slug": "evochronos",
     "name": "EvoChronos",
-    "status": "Research prototype · private source",
+    "category": "Research software",
+    "status": "Research prototype",
     "tags": [
-      "Evolutionary simulation",
       "Rust",
       "Python",
+      "Simulation",
       "Reproducibility"
     ],
-    "summary": "An experimental evolution simulator for comparing runs under different starting conditions and tracking how each result was produced.",
-    "role": "I designed the research sandbox and directed its AI-assisted implementation with Codex.",
-    "problem": "When two simulations diverge, a researcher needs to know which inputs changed and whether the original run can be repeated.",
-    "implementation": "A Rust command-line runner executes the early model. A Python client and HTTP interface provide additional ways to launch runs. A run manifest records the configuration used for an experiment.",
-    "evidence": "The private development repository contains the runner, client and run documentation. The implementation targets repeatable runs under a pinned build.",
-    "limits": "The model is experimental. Its outputs have not been validated as predictions of real evolutionary history. The browser interface is at the scaffold stage.",
-    "next_step": "Publish a small worked example comparing two runs, together with the settings and manifests needed to reproduce them.",
+    "summary": "A simulation tool that lets researchers change starting conditions and compare the results of an experimental model of evolution.",
+    "role": "I designed the experiment workflow and directed AI-assisted implementation with Codex. I wanted readers to see exactly which settings produced each result.",
+    "problem": "When two simulations produce different results, it helps to know precisely what changed between them. The project records the settings so a researcher can make a fair comparison.",
+    "implementation": "A Rust command-line tool runs the model. Python and HTTP interfaces offer other ways to start experiments. Each run saves its settings in a record called a run manifest.",
+    "evidence": "The development repository contains the runner, client, and run documentation. The goal is to make runs repeatable using the same software version.",
+    "limits": "The version described here uses a private development repository. The results describe how the experimental model behaves.",
+    "next_step": "Share two worked runs with the settings used for each.",
     "verified_on": "2026-11-24",
     "source_access": "private",
     "links": []
